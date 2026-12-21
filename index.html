@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>my-desk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src blob:; media-src blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#b9dcee" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1d3341" media="(prefers-color-scheme:dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="my-desk">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<main id="gate" hidden>
+  <img src="assets/icon-192.png" alt="" width="96" height="96">
+  <form id="gf">
+    <label id="gcL">개통 코드<input id="gc" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+    <label><span id="gpT">암호</span><input id="gp" type="password" autocomplete="current-password"></label>
+    <label id="gqL">암호 확인<input id="gq" type="password" autocomplete="new-password"></label>
+    <label class="chk"><input id="gr" type="checkbox">이 폰에서 암호 기억</label>
+    <p id="gm" role="alert"></p>
+    <button id="gb">열기</button>
+    <button id="gx" type="button">암호를 잊었습니다</button>
+  </form>
+  <form id="rf" hidden>
+    <p>일정과 기록, 캐릭터가 모두 지워지고 되돌릴 수 없습니다.</p>
+    <button id="ry" type="submit">모두 지우기</button>
+    <button id="rn" type="button">취소</button>
+  </form>
+</main>
+<script src="bundle.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>

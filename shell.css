@@ -1,0 +1,12 @@
+:root{color-scheme:light dark}
+#gate{position:fixed;inset:0;overflow:auto;display:grid;align-content:center;justify-items:center;gap:20px;padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom);background:light-dark(#b9dcee,#1d3341);color:light-dark(#17303f,#e6f1f7);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#gate[hidden],#gate [hidden]{display:none}
+#gate img{image-rendering:pixelated;border-radius:20px}
+#gate form{display:grid;gap:12px;width:min(340px,100%)}
+#gate label{display:block;font-weight:600}
+#gate input:not([type=checkbox]){display:block;box-sizing:border-box;width:100%;min-height:48px;margin-top:4px;padding:0 14px;border:0;border-radius:12px;font:16px -apple-system,sans-serif;background:light-dark(#fff,#0e1a22);color:inherit}
+#gate .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}#gate .chk input{width:22px;height:22px;margin:0;accent-color:light-dark(#1f6791,#8accec)}
+#gate p{margin:0;font-weight:600}#gm:empty{display:none}
+#gate button{min-height:50px;border:0;border-radius:12px;font:700 17px -apple-system,sans-serif;background:light-dark(#1f6791,#8accec);color:light-dark(#fff,#0b202c)}
+#gate #gx,#gate #rn{background:none;color:inherit;font-weight:400;font-size:15px;min-height:44px}
+#gate button:disabled{opacity:.6}#gate :focus-visible{outline:2px solid light-dark(#17303f,#fff);outline-offset:2px}
