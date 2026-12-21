@@ -24,6 +24,12 @@
     store: { get: (k, d) => mem[k] === undefined ? d : JSON.parse(JSON.stringify(mem[k])), set(k, v) { mem[k] = JSON.parse(JSON.stringify(v)); dirty = true; flush().catch(() => { const t = $('toast'); if (t) { t.textContent = '저장 공간이 부족합니다.'; t.classList.add('on'); } }); return true; } },
     asset: p => urls[p], remembered: () => rem,
     async remember(on) { try { if (on) await keepKey(key); else await dropKey(); rem = on; } catch (_) {} },
+    /* 백업: 잠긴 채로 내보낸다. 여는 데는 그때 쓰던 암호가 필요하다 */
+    async backup() {
+      await flush(); const text = JSON.stringify({ app: 'my-desk', vault: vault(), data: localStorage.getItem(D) }), f = new File([text], 'my-desk-backup.json', { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
+      const a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 9000); return true;
+    },
     async lock() { try { await flush(); } catch (_) {} await dropKey(); location.reload(); }
   };
 
@@ -50,7 +56,7 @@
   async function unlock(v, k) { key = k; const j = JSON.parse(dec.decode(await unseal(k, un(v.box)))); dataKey = await aes(un(j.d)); const s = localStorage.getItem(D); mem = s ? JSON.parse(dec.decode(await unseal(dataKey, un(s)))) : {}; return un(j.b); }
 
   const msg = t => { $('gm').textContent = t; };
-  function form() { const v = vault(), first = !v || !!v.stale; $('gate').hidden = false; $('gcL').hidden = !first; $('gqL').hidden = !!v; $('gx').hidden = !v; $('gpT').textContent = v ? '암호' : '새 암호'; $('gp').autocomplete = v ? 'current-password' : 'new-password'; }
+  function form() { const v = vault(), first = !v || !!v.stale; $('gate').hidden = false; $('gcL').hidden = !first; $('gqL').hidden = !!v; $('gx').hidden = !v; $('gi').hidden = !!v; $('gpT').textContent = v ? '암호' : '새 암호'; $('gp').autocomplete = v ? 'current-password' : 'new-password'; }
   $('gf').onsubmit = async e => {
     e.preventDefault(); const v = vault(), pw = $('gp').value, code = $('gc').value; msg('');
     if (!$('gcL').hidden && !code.trim()) return msg('개통 코드를 입력해 주세요.');
@@ -72,6 +78,13 @@
       if ($('gr').checked) await TWLock.remember(true);
       await boot(files);
     } catch (x) { console.error(x.message); if (opened) return; msg(x.message === 'code' ? '개통 코드가 맞지 않습니다.' : x.message === 'pw' ? '암호가 맞지 않습니다.' : '열지 못했습니다. 인터넷 연결을 확인해 주세요.'); b.disabled = false; b.textContent = '열기'; }
+  };
+  $('gi').onclick = () => $('gf2').click();
+  $('gf2').onchange = async () => {
+    const f = $('gf2').files[0]; $('gf2').value = ''; if (!f || vault()) return;
+    try { const j = JSON.parse(await f.text()), v = j.vault; if (j.app !== 'my-desk' || !v || typeof v.salt !== 'string' || typeof v.box !== 'string' || !(v.iter >= 100000 && v.iter <= 5000000) || (j.data && typeof j.data !== 'string')) throw 0;
+      un(v.salt); un(v.box); localStorage.setItem(V, JSON.stringify({ v: 1, salt: v.salt, iter: v.iter, box: v.box })); if (j.data) localStorage.setItem(D, j.data); form(); msg('백업을 불러왔습니다. 암호를 입력해 주세요.');
+    } catch (_) { localStorage.removeItem(V); localStorage.removeItem(D); msg('백업 파일이 아닙니다.'); }
   };
   $('gx').onclick = () => { $('gf').hidden = true; $('rf').hidden = false; }; $('rn').onclick = () => { $('gf').hidden = false; $('rf').hidden = true; };
   $('rf').onsubmit = async e => { e.preventDefault(); localStorage.removeItem(V); localStorage.removeItem(D); await dropKey(); location.reload(); };

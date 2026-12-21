@@ -13,13 +13,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="my-desk">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png?2">
+<link rel="icon" href="assets/icon-192.png?2">
 <link rel="stylesheet" href="shell.css">
 </head>
 <body>
 <main id="gate" hidden>
-  <img src="assets/icon-192.png" alt="" width="96" height="96">
+  <img src="assets/icon-192.png?2" alt="" width="96" height="96">
   <form id="gf">
     <label id="gcL">개통 코드<input id="gc" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
     <label><span id="gpT">암호</span><input id="gp" type="password" autocomplete="current-password"></label>
@@ -27,6 +27,8 @@
     <label class="chk"><input id="gr" type="checkbox">이 폰에서 암호 기억</label>
     <p id="gm" role="alert"></p>
     <button id="gb">열기</button>
+    <button id="gi" type="button">백업 불러오기</button>
+    <input id="gf2" type="file" accept=".json,application/json" hidden>
     <button id="gx" type="button">암호를 잊었습니다</button>
   </form>
   <form id="rf" hidden>
